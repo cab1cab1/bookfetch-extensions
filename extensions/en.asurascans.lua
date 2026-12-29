@@ -1,21 +1,18 @@
 return {
     id = "en.asurascans",
     name = "Asura Scans",
-    version = 1,
+    version = 2,
     type = "manga",
 
     search = function(q)
-        local html = Net.get("https://asuracomic.net" .. url.escape(q))
+        local html = Net.get("https://asurascans.com/comics?search=" .. url.escape(q))
         local out, seen = {}, {}
-        for slug, title in html:gmatch('href="(series/[^"]+)"[^>]*>.-<span[^>]+font%-bold[^>]*>(.-)</span>') do
-            local full = "https://asuracomic.net" .. slug
-            if not seen[full] then
+        for slug, title in html:gmatch('href="(/comics/[^"]+)"[^>]*>(.-)</a>') do
+            local clean = util.htmlEntitiesToUtf8(title:gsub("<[^>]+>", ""):gsub("^%s*(.-)%s*$", "%1"))
+            local full = url.absolute("https://asurascans.com/", slug)
+            if clean ~= "" and not seen[full] then
                 seen[full] = true
-                out[#out + 1] = {
-                    id = full,
-                    title = util.htmlEntitiesToUtf8(title:gsub("<[^>]+>", ""):gsub("^%s*(.-)%s*$", "%1")),
-                    info = "Asura Scans",
-                }
+                out[#out + 1] = { id = full, title = clean, info = "Asura Scans" }
             end
         end
         return out
@@ -24,13 +21,14 @@ return {
     chapters = function(manga)
         local html = Net.get(manga.id)
         local list, seen = {}, {}
-        for ch_slug, ch_num in html:gmatch('href="([^"]+/chapter/(%d+[^"]*))"') do
-            local full = ch_slug:match("^https?://") and ch_slug or ("https://asuracomic.net" .. ch_slug:gsub("^/?series/", ""))
+        for ch_url in html:gmatch('href="([^"]*/chapter/[^"]+)"') do
+            local full = url.absolute(manga.id, ch_url)
             if not seen[full] then
                 seen[full] = true
+                local number = full:match("/chapter/([^/?#]+)") or tostring(#list + 1)
                 list[#list + 1] = {
                     id = full,
-                    name = string.format("%s - Ch. %s.cbz", manga.title, ch_num),
+                    name = string.format("%s - Ch. %s.cbz", manga.title, number),
                 }
             end
         end
@@ -41,12 +39,13 @@ return {
 
     pages = function(chapter)
         local html = Net.get(chapter.id)
-        local urls = {}
-        for img in html:gmatch('"(https://gg%.asuracomic%.net/storage/media/[^"]+)"') do
-            if not img:find("thumb") and not img:find("icon") then
+        local urls, seen = {}, {}
+        for img in html:gmatch('"(https?://[^"]-storage/media/[^"]+)"') do
+            if not img:find("thumb") and not img:find("icon") and not seen[img] then
+                seen[img] = true
                 urls[#urls + 1] = img
             end
         end
-        return urls, "https://asuracomic.net"
+        return urls, "https://asurascans.com/"
     end,
 }
