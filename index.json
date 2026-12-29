@@ -22,5 +22,45 @@
     "version": 1,
     "type": "manga",
     "url": "https://raw.githubusercontent.com/cab1cab1/bookfetch-extensions/main/extensions/en.weebcentral.lua"
+  },
+  {
+    "id": "en.mangakakalot",
+    "name": "Mangakakalot",
+    "lang": "en",
+    "version": 1,
+    "type": "manga",
+    "url": "https://githubusercontent.com/cab1cab1/bookfetch-extensions/main/extensions/en.mangakakalot.lua"
+  },
+  {
+    "id": "multi.batoto",
+    "name": "Bato.to",
+    "lang": "multi",
+    "version": 1,
+    "type": "manga",
+    "url": "https://githubusercontent.com/cab1cab1/bookfetch-extensions/main/extensions/multi.batoto.lua"
+  },
+  {
+    "id": "en.asurascans",
+    "name": "Asura Scans",
+    "lang": "en",
+    "version": 1,
+    "type": "manga",
+    "url": "https://githubusercontent.com/cab1cab1/bookfetch-extensions/main/extensions/en.asurascans.lua"
+  },
+  {
+    "id": "en.mangageko",
+    "name": "MangaGeko",
+    "lang": "en",
+    "version": 1,
+    "type": "manga",
+    "url": "https://githubusercontent.com/cab1cab1/bookfetch-extensions/main/extensions/en.mangageko.lua"
+  },
+  {
+    "id": "en.webtoons",
+    "name": "WEBTOON",
+    "lang": "en",
+    "version": 1,
+    "type": "manga",
+    "url": "https://githubusercontent.com/cab1cab1/bookfetch-extensions/main/extensions/en.webtoons.lua"
   }
 ]
